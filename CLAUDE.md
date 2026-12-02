@@ -11,6 +11,7 @@ Not an application: it defines **Claude Code devcontainers** (Rocky Linux 9 + Py
 - Build the dev image locally (needs the `common` build context):
   `docker buildx build --build-context common=.devcontainer/common .devcontainer/python`
 - Build the proxy image: `docker build .devcontainer/proxy` (its Dockerfile runs `squid -k parse` and fails on a bad `squid.conf`)
+- Deploy the devcontainer files into another repo (run from that repo's root): `/path/to/this/repo/scripts/init-devcontainer.sh [--force]` (`IMAGE_VERSION` / `PROXY_IMAGE_VERSION` env override the default tag `1`)
 - Reclaim Docker disk: `scripts/cleanup.sh` (prunes containers/images/builder cache/networks; destructive)
 
 ## Architecture
@@ -24,6 +25,8 @@ Not an application: it defines **Claude Code devcontainers** (Rocky Linux 9 + Py
 - `managed-settings.json` → `/etc/claude-code/managed-settings.json` (enforced policy: model, permission allow/ask/deny, `git push` denied, managed-only hooks/MCP). `settings.json` → `/etc/claude-code-defaults/settings.json`, symlinked to `~/.claude/settings.json` by `post-create.sh`. Change the model in **both** files (recent commits did exactly this).
 - `post-create.sh` runs `omc setup` with `omc-bind-mount-rename-shim.js` preloaded; the shim falls back to in-place writes when atomic renames hit EBUSY/EXDEV on the bind-mounted `~/.claude/CLAUDE.md`. Add other per-file bind-mount targets to its `BIND_MOUNT_TARGETS` set.
 - `claudex` wraps `claude` and requires the CLIProxyAPI client key bind-mounted from the host.
+
+**`.devcontainer/templates/`** holds the copies of `python/devcontainer.json` and `python-egress/{devcontainer.json,compose.yaml}` that `scripts/init-devcontainer.sh` renders into other repos: `build:` is replaced by the CI-built `ghcr.io/ssakane123/devcontainer-{python,proxy}:<version>` images and `@@PROJECT_NAME@@` / `@@WORKSPACE_FOLDER@@` / `@@IMAGE_VERSION@@` / `@@PROXY_IMAGE_VERSION@@` are substituted. They are hand-maintained duplicates — when you change the real `devcontainer.json` / `compose.yaml`, mirror the change into the templates. `--force` replaces those three files but never an existing `python-egress/allowlist.local.txt` (`templates/allowlist.local.txt` is also bind-mounted by this repo's own compose.yaml).
 
 **Host dependencies**: both variants bind-mount files from the host's `~/.claude/` (`CLAUDE.md`, `.mcp.json`, `cliproxyapi/cliproxy-client-key`) and `~/.config/git/ignore`; the compose file uses `${HOME:?}` so it fails if any is unset. The `claude-code-config` and `claude-code-npm-cache` named volumes persist state across rebuilds.
 
