@@ -12,6 +12,7 @@ Not an application: it defines **Claude Code devcontainers** (Rocky Linux 9 + Py
   `docker buildx build --build-context common=.devcontainer/common .devcontainer/python`
 - Build the proxy image: `docker build .devcontainer/proxy` (its Dockerfile runs `squid -k parse` and fails on a bad `squid.conf`)
 - Deploy the devcontainer files into another repo (run from that repo's root): `/path/to/this/repo/scripts/init-devcontainer.sh [--force]` (`IMAGE_VERSION` / `PROXY_IMAGE_VERSION` env override the default tag `1`)
+- Stop every running devcontainer on the host (compose stacks stop with their proxy; containers are kept, not removed): `scripts/stop-devcontainers.sh [-y]`
 - Reclaim Docker disk: `scripts/cleanup.sh` (prunes containers/images/builder cache/networks; destructive)
 
 ## Architecture
