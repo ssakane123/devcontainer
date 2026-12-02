@@ -70,7 +70,29 @@
     "defaultMode": "auto"
   },
   "allowManagedPermissionRulesOnly": true,
-  "hooks": {},
+  "hooks": {
+    "Notification": [
+      {
+        "matcher": "permission_prompt|idle_prompt",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/local/share/devcontainer/notify-hook.sh"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "/usr/local/share/devcontainer/notify-hook.sh"
+          }
+        ]
+      }
+    ]
+  },
   "statusLine": {
     "type": "command",
     "command": "node \"${HOME}/.claude/hud/omc-hud.mjs\""

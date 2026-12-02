@@ -36,6 +36,7 @@ COPY --from=common post-create.sh /usr/local/share/devcontainer/post-create.sh
 COPY --from=common omc-bind-mount-rename-shim.js /usr/local/share/devcontainer/omc-bind-mount-rename-shim.js
 COPY --from=common settings.json /etc/claude-code-defaults/settings.json
 COPY --chmod=0644 --from=common managed-settings.json /etc/claude-code/managed-settings.json
+COPY --chmod=0755 --from=common notify-hook.sh /usr/local/share/devcontainer/notify-hook.sh
 COPY --chmod=0755 --from=common claudex /usr/local/bin/claudex
 RUN chown ${USERNAME}:${USERNAME} /home/${USERNAME}/.zshrc \
  && chmod +x /usr/local/share/devcontainer/post-create.sh
