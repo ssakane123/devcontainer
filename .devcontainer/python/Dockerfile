@@ -5,7 +5,7 @@ ARG USER_UID=1000
 ARG USER_GID=${USER_UID}
 
 # Install Node.js
-ARG NODE_MAJOR=24
+ARG NODE_MAJOR=26
 ENV NPM_CONFIG_PREFIX=/usr
 COPY --from=common install-node.sh /tmp/install-node.sh
 RUN bash /tmp/install-node.sh
