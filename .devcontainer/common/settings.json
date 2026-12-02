@@ -38,5 +38,6 @@
   "theme": "dark",
   "attribution": {
     "commit": "Co-authored-by: Claude Code <noreply@anthropic.com>"
-  }
+  },
+  "preferredNotifChannel": "notifications_disabled"
 }
