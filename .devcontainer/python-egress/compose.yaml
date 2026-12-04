@@ -20,7 +20,7 @@ services:
       start_period: 5s
     volumes:
       - type: bind
-        source: ../templates/allowlist.local.txt
+        source: ../templates/egress/allowlist.local.txt
         target: /etc/squid/allowlist.local.txt
         read_only: true
 
