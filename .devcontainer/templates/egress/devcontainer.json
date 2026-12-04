@@ -1,5 +1,5 @@
 {
-  "name": "python-dev (egress proxy)",
+  "name": "@@LANG@@-dev (egress proxy)",
   "dockerComposeFile": "compose.yaml",
   "service": "dev",
   "runServices": [

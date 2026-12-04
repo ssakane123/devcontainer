@@ -1,6 +1,6 @@
 {
-  "name": "python-dev",
-  "image": "ghcr.io/ssakane123/devcontainer-python:@@IMAGE_VERSION@@",
+  "name": "@@LANG@@-dev",
+  "image": "ghcr.io/ssakane123/devcontainer-@@LANG@@:@@IMAGE_VERSION@@",
   "remoteUser": "vscode",
   "mounts": [
     "source=claude-code-config,target=/home/vscode/.claude,type=volume",

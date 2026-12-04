@@ -25,7 +25,7 @@ services:
         read_only: true
 
   dev:
-    image: "ghcr.io/ssakane123/devcontainer-python:@@IMAGE_VERSION@@"
+    image: "ghcr.io/ssakane123/devcontainer-@@LANG@@:@@IMAGE_VERSION@@"
     command: ["sleep", "infinity"]
     networks: [internal]
     depends_on:
