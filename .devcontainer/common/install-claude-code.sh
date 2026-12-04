@@ -5,7 +5,7 @@
 # HOME が未設定なら set -u の時点で ${HOME} の参照が失敗する。
 set -euo pipefail
 
-CLAUDE_CODE_VERSION=2.1.336
+CLAUDE_CODE_VERSION=2.1.337
 
 curl -fsSL https://claude.ai/install.sh | bash -s -- "${CLAUDE_CODE_VERSION}"
 
