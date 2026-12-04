@@ -72,6 +72,14 @@ jobs:
             description: >-
               Node.js のメジャーバージョンを最新の LTS に更新します。
               Rocky Linux 9 の AppStream が該当ストリームを提供していない場合、build は失敗します。
+          - pin: node-math
+            file: .devcontainer/math/Dockerfile
+            pattern: '^ARG NODE_MAJOR='
+            version-env: NODE_MAJOR
+            title: Update Node.js pin (math)
+            description: >-
+              Node.js のメジャーバージョンを最新の LTS に更新します。
+              Rocky Linux 9 の AppStream が該当ストリームを提供していない場合、build は失敗します。
     env:
       PIN_NAME: ${{ matrix.pin }}
       PIN_FILE: ${{ matrix.file }}

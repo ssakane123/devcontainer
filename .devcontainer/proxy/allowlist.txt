@@ -31,6 +31,14 @@ repo1.maven.org
 services.gradle.org
 plugins.gradle.org
 
+# ── Lean 4 / Mathlib (math イメージ。elan, lake, Mathlib の olean キャッシュ)
+elan.lean-lang.org
+release.lean-lang.org
+releases.lean-lang.org
+reservoir.lean-lang.org
+lakecache.blob.core.windows.net
+mathlib4.lean-cache.cloud
+
 # ── git over HTTPS
 github.com
 release-assets.githubusercontent.com
