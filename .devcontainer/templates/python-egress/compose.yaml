@@ -57,6 +57,10 @@ services:
         target: /home/vscode/.config/git/ignore
         read_only: true
       - type: bind
+        source: "${HOME:?HOME is unset}/.gitconfig"
+        target: /home/vscode/.gitconfig
+        read_only: true
+      - type: bind
         source: "${HOME:?HOME is unset}/.claude/cliproxyapi/cliproxy-client-key"
         target: /home/vscode/.claude/cliproxy-client-key
         read_only: true
