@@ -64,11 +64,11 @@ jobs:
             url: https://registry.npmjs.org/oh-my-claude-sisyphus/latest
             title: Update oh-my-claudecode pin
             description: oh-my-claudecode (oh-my-claude-sisyphus) のバージョンを npm の最新版に更新します。
-          - pin: node
+          - pin: node-python
             file: .devcontainer/python/Dockerfile
             pattern: '^ARG NODE_MAJOR='
             version-env: NODE_MAJOR
-            title: Update Node.js pin
+            title: Update Node.js pin (python)
             description: >-
               Node.js のメジャーバージョンを最新の LTS に更新します。
               Rocky Linux 9 の AppStream が該当ストリームを提供していない場合、build は失敗します。
@@ -106,14 +106,14 @@ jobs:
         run: python -m pip install "git+https://github.com/ssakane123/pin-updater.git@${PIN_UPDATER_REV}"
 
       - name: update ${{ matrix.pin }}
-        if: matrix.pin != 'node'
+        if: "!startsWith(matrix.pin, 'node-')"
         run: |
           set -euo pipefail
           pin-updater "$PIN_URL" --version-key version \
             --file "$PIN_FILE" --version-env "$PIN_VERSION_ENV"
 
       - name: update node
-        if: matrix.pin == 'node'
+        if: startsWith(matrix.pin, 'node-')
         run: |
           set -euo pipefail
           # lts が文字列 (コードネーム) のリリースだけが LTS。その中で最大のメジャーを採用する
