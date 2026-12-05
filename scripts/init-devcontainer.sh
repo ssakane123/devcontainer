@@ -6,7 +6,7 @@
 # 使い方 (対象リポジトリのルートで実行):
 #   <このリポジトリ>/scripts/init-devcontainer.sh [--lang <lang>] [--force]
 #
-#   --lang   言語。既定は python。イメージ ghcr.io/ssakane123/devcontainer-<lang> を使う
+#   --lang   言語 (python, math など)。既定は python。イメージ ghcr.io/ssakane123/devcontainer-<lang> を使う
 #            (そのイメージが存在するかは確認しない)。
 #   --force  既存の devcontainer.json / compose.yaml を置き換える。
 #            allowlist.local.txt は既にあれば --force でも置き換えない。
