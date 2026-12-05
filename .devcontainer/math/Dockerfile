@@ -20,7 +20,7 @@ RUN dnf install -y --setopt=install_weak_deps=False gcc zstd \
 
 # Lean 4 + Mathlib (ビルド済み)
 # MATHLIB_REV は update-pins.yml が Mathlib の最新リリースタグに自動更新する (toolchain は Mathlib の lean-toolchain に従う)
-ARG MATHLIB_REV=v4.35.0
+ARG MATHLIB_REV=v4.36.0
 ENV ELAN_HOME=/opt/lean/elan
 ENV PATH=/opt/lean/elan/bin:${PATH}
 COPY install-lean.sh /tmp/install-lean.sh
