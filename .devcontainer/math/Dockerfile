@@ -19,10 +19,12 @@ RUN dnf install -y --setopt=install_weak_deps=False gcc zstd \
  && rm -rf /var/cache/dnf
 
 # Lean 4 + Mathlib (ビルド済み)
+# MATHLIB_REV は update-pins.yml が Mathlib の最新リリースタグに自動更新する (toolchain は Mathlib の lean-toolchain に従う)
+ARG MATHLIB_REV=v4.35.0
 ENV ELAN_HOME=/opt/lean/elan
 ENV PATH=/opt/lean/elan/bin:${PATH}
 COPY install-lean.sh /tmp/install-lean.sh
-RUN USERNAME=${USERNAME} bash /tmp/install-lean.sh \
+RUN USERNAME=${USERNAME} MATHLIB_REV=${MATHLIB_REV} bash /tmp/install-lean.sh \
  && rm -f /tmp/install-lean.sh
 
 # LaTeX (LuaLaTeX + luatexja + IPAex)。texmf/ は Rocky 9 / EPEL 9 に無い・足りないものの補い:
@@ -40,13 +42,15 @@ RUN dnf install -y --setopt=install_weak_deps=False --enablerepo=epel \
         texlive-ctablestack \
  && dnf clean all \
  && rm -rf /var/cache/dnf
+# smoke test の作業先は $(...) を避けて固定パスにする (pin-updater は $(...) を含むファイルを書き換えられない)
 COPY texmf/ /tmp/texmf/
 RUN mkdir -p /usr/share/texlive/texmf-local \
  && cp -R /tmp/texmf/. /usr/share/texlive/texmf-local/ \
  && chmod -R a+rX /usr/share/texlive/texmf-local \
  && rm -rf /tmp/texmf \
  && mktexlsr \
- && tex_tmp="$(mktemp -d)" \
+ && tex_tmp=/tmp/tex-smoke \
+ && mkdir -p "${tex_tmp}" \
  && printf '%s\n' \
         '\documentclass{article}' \
         '\usepackage{amsmath,amsthm,mathtools,hyperref}' \

@@ -1,6 +1,6 @@
 # yaml-language-server: $schema=https://www.schemastore.org/github-workflow.json
-# 固定している Claude Code / oh-my-claudecode / Node.js のバージョンを、
-# 最新の公開版 (Node.js は最新 LTS のメジャー) に追従させる PR を作る。
+# 固定している Claude Code / oh-my-claudecode / Node.js / Mathlib のバージョンを、
+# 最新の公開版 (Node.js は最新 LTS のメジャー、Mathlib は最新リリースタグ) に追従させる PR を作る。
 #
 #   - 毎日 (22:00 JST) と手動実行で動く
 #   - pin ごとに別ジョブ・別ブランチ (auto/<pin>-<id>) ・別 PR にする
@@ -80,11 +80,24 @@ jobs:
             description: >-
               Node.js のメジャーバージョンを最新の LTS に更新します。
               Rocky Linux 9 の AppStream が該当ストリームを提供していない場合、build は失敗します。
+          - pin: mathlib
+            file: .devcontainer/math/Dockerfile
+            pattern: '^ARG MATHLIB_REV='
+            version-env: MATHLIB_REV
+            # GitHub の最新リリース (tag_name に vX.Y.Z 形式のタグが入る)
+            url: https://api.github.com/repos/leanprover-community/mathlib4/releases/latest
+            version-key: tag_name
+            title: Update Mathlib pin
+            description: >-
+              Mathlib のリビジョンを最新のリリースタグに更新します。
+              toolchain は Mathlib の lean-toolchain に従うため Lean も連動して上がります。
+              build で Mathlib のキャッシュ取得と olean の整合性が検証されます。
     env:
       PIN_NAME: ${{ matrix.pin }}
       PIN_FILE: ${{ matrix.file }}
       PIN_PATTERN: ${{ matrix.pattern }}
       PIN_VERSION_ENV: ${{ matrix.version-env }}
+      PIN_VERSION_KEY: ${{ matrix.version-key || 'version' }}
       PIN_URL: ${{ matrix.url }}
       BASE_BRANCH: ${{ github.event.repository.default_branch || github.ref_name }}
     steps:
@@ -109,7 +122,7 @@ jobs:
         if: "!startsWith(matrix.pin, 'node-')"
         run: |
           set -euo pipefail
-          pin-updater "$PIN_URL" --version-key version \
+          pin-updater "$PIN_URL" --version-key "$PIN_VERSION_KEY" \
             --file "$PIN_FILE" --version-env "$PIN_VERSION_ENV"
 
       - name: update node
