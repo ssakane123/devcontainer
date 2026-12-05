@@ -1,11 +1,11 @@
 #!/bin/bash
 # elan + Lean + Mathlib をイメージに焼き込む (起動のたびに数 GB を取得しないため)。
-# Mathlib の rev を上げるときはここを編集する。toolchain は Mathlib の lean-toolchain に従う。
+# Mathlib の rev は Dockerfile の ARG MATHLIB_REV (update-pins.yml が自動更新)。toolchain は Mathlib の lean-toolchain に従う。
 set -euo pipefail
 
 : "${USERNAME:?must be set by the Dockerfile}"
 
-MATHLIB_REV=v4.35.0
+: "${MATHLIB_REV:?must be set by the Dockerfile}"
 
 export ELAN_HOME=/opt/lean/elan
 LEAN_SCRATCH=/opt/lean/scratch
