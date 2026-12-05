@@ -19,11 +19,6 @@ RUN dnf install -y --setopt=install_weak_deps=False gcc zstd \
  && rm -rf /var/cache/dnf
 
 # Lean 4 + Mathlib (ビルド済み)
-# lake が呼ぶ curl は CA を既定の場所から読めず、Mathlib キャッシュの取得が全件
-# `OpenSSL ... STORE routines::unregistered scheme` で失敗する。CA バンドルを明示する。
-# build だけでなく、実行時の `lake exe cache get` にも効くよう ENV にする
-ENV CURL_CA_BUNDLE=/etc/pki/tls/certs/ca-bundle.crt
-ENV SSL_CERT_FILE=/etc/pki/tls/certs/ca-bundle.crt
 ENV ELAN_HOME=/opt/lean/elan
 ENV PATH=/opt/lean/elan/bin:${PATH}
 COPY install-lean.sh /tmp/install-lean.sh

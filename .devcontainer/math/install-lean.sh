@@ -39,6 +39,11 @@ name = "Scratch"
 TOML
 printf 'import Mathlib\n' > "${LEAN_SCRATCH}/Scratch.lean"
 
+# lake が呼ぶ curl は CA を既定の場所から読めず、キャッシュ取得が全件
+# `OpenSSL ... STORE routines::unregistered scheme` (curl exit 35) で失敗するため、CA バンドルを明示する
+export CURL_CA_BUNDLE=/etc/pki/tls/certs/ca-bundle.crt
+export SSL_CERT_FILE="${CURL_CA_BUNDLE}"
+
 cd "${LEAN_SCRATCH}"
 lake update
 # 依存 (batteries 等) が Mathlib 自身のマニフェストとずれると、取得した olean が使えず数時間の再ビルドになる。
