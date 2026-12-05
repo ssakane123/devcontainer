@@ -13,17 +13,10 @@ RUN USERNAME=${USERNAME} USER_UID=${USER_UID} USER_GID=${USER_GID} \
         bash /tmp/install-base.sh \
  && rm -f /tmp/install-base.sh
 
-# 数値計算 (Python)。gcc/zstd は Lean のリンクと Mathlib キャッシュの展開に使う
+# gcc/zstd は Lean のリンクと Mathlib キャッシュの展開に使う
 RUN dnf install -y --setopt=install_weak_deps=False gcc zstd \
  && dnf clean all \
  && rm -rf /var/cache/dnf
-ENV VIRTUAL_ENV=/opt/venv
-ENV PATH=/opt/venv/bin:${PATH}
-COPY requirements.txt /tmp/requirements.txt
-RUN python3 -m venv /opt/venv \
- && /opt/venv/bin/pip install --no-cache-dir -r /tmp/requirements.txt \
- && chown -R ${USERNAME}:${USERNAME} /opt/venv \
- && rm -f /tmp/requirements.txt
 
 # Lean 4 + Mathlib (ビルド済み)
 ENV ELAN_HOME=/opt/lean/elan

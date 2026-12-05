@@ -1,7 +1,0 @@
-# 数値計算 (Python)。バージョンはピン留め。更新するときはここを編集する。
-numpy==2.5.5
-scipy==1.18.1
-sympy==1.14.0
-mpmath==1.4.1
-matplotlib==3.11.2
-ipykernel==7.4.0
